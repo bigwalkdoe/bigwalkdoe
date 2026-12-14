@@ -1,6 +1,7 @@
 # bigwalkdoe
 
-Linux systems engineer building resilient, secure infrastructure. At [Arcvantiq](https://arcvantiq.com), I build revenue-grade backend systems.
+Linux systems engineer focused on secure, reproducible infrastructure and developer tooling.
+I build revenue-grade backend systems at [Arcvantiq](https://arcvantiq.com) and maintain the Spectre ecosystem: practical tools for hardened workstations, servers, backups, and AI-assisted operations.
 
 ## Focus
 
