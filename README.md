@@ -4,16 +4,16 @@ Linux systems engineer building resilient, secure infrastructure. At [Arcvantiq]
 
 ## Focus
 
-- **Trustworthy infrastructure** — reproducible bootstraps, hardening, backups, and observability.
-- **Composable tooling** — small, focused systems that work well together instead of monoliths.
-- **Security by default** — defense-in-depth baselines, drift detection, and operational visibility.
+- **Trustworthy infrastructure**: reproducible bootstraps, hardening, backups, and observability.
+- **Composable tooling**: small, focused systems that work well together instead of monoliths.
+- **Security by default**: defense-in-depth baselines, drift detection, and operational visibility.
 
 ## Featured Work
 
-- **[spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop)** — Reversible, reproducible dual-desktop Fedora workstation (GNOME + KDE Plasma 6) with idempotent apply/verify, backups + rollback, and 60+ test suites.
-- **[spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp)** — Read-only infrastructure operations MCP server for AI assistants (Docker, systemd, security, backups, diagnostics).
-- **[Anomaly](https://github.com/bigwalkdoe/anomaly)** — Multi-user penetration-testing and cyber-operations platform for recon, assessment, and reporting.
-- **[Spectre Suite](https://github.com/bigwalkdoe/spectre-suite)** — System maintenance, backup, and monitoring automation behind one CLI.
+- **[spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop)**: Reversible, reproducible dual-desktop Fedora workstation (GNOME + KDE Plasma 6) with idempotent apply/verify, backups + rollback, and 60+ test suites.
+- **[spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp)**: Read-only infrastructure operations MCP server for AI assistants (Docker, systemd, security, backups, diagnostics).
+- **[Anomaly](https://github.com/bigwalkdoe/anomaly)**: Multi-user penetration-testing and cyber-operations platform for recon, assessment, and reporting.
+- **[Spectre Suite](https://github.com/bigwalkdoe/spectre-suite)**: System maintenance, backup, and monitoring automation behind one CLI.
 
 ## The Spectre Ecosystem
 
@@ -43,8 +43,8 @@ Linux systems engineer building resilient, secure infrastructure. At [Arcvantiq]
 
 ## Connect
 
-- [Arcvantiq](https://arcvantiq.com) — revenue-grade backend systems
-- [spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop) — dual-desktop Fedora workstation
-- [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp) — read-only infrastructure MCP server
-- [Anomaly](https://github.com/bigwalkdoe/anomaly) — open-source security platform
-- [Spectre Suite](https://github.com/bigwalkdoe/spectre-suite) — flagship Linux operations tooling
+- [Arcvantiq](https://arcvantiq.com): revenue-grade backend systems
+- [spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop): dual-desktop Fedora workstation
+- [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp): read-only infrastructure MCP server
+- [Anomaly](https://github.com/bigwalkdoe/anomaly): open-source security platform
+- [Spectre Suite](https://github.com/bigwalkdoe/spectre-suite): flagship Linux operations tooling
