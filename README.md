@@ -25,7 +25,7 @@ I build revenue-grade backend systems at [Arcvantiq](https://arcvantiq.com) and 
 | [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp) | Read-only infrastructure operations MCP server for AI assistants | Python |
 | [spectre-agent](https://github.com/bigwalkdoe/spectre-agent) | Autonomous AI engineering OS for Fedora, agents, workflows, plugins, daemon | Python |
 | [spectre-security](https://github.com/bigwalkdoe/spectre-security) | Defense-in-depth baseline with compliance monitoring, drift detection, SBOM | Shell |
-| [spectre-backup](https://github.com/bigwalkdoe/spectre-backup) | Encrypted, automated, versioned backup platform for Fedora workstations | Shell |
+| [spectre-backup](https://github.com/bigwalkdoe/spectre-backup) | Encrypted, automated, versioned backup platform for Linux workstations and servers | Shell |
 | [spectre-docker](https://github.com/bigwalkdoe/spectre-docker) | Hardening bootstrap for fresh Ubuntu/Debian servers with Docker | Shell |
 | [spectre-k8s](https://github.com/bigwalkdoe/spectre-k8s) | Hardening bootstrap for fresh Ubuntu/Debian servers with single-node k3s | Shell |
 | [spectre-kde](https://github.com/bigwalkdoe/spectre-kde) | Reproducible KDE Plasma config for a polished macOS-inspired Fedora workflow | Shell |
@@ -48,4 +48,4 @@ I build revenue-grade backend systems at [Arcvantiq](https://arcvantiq.com) and 
 - [spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop): dual-desktop Fedora workstation
 - [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp): read-only infrastructure MCP server
 - [Anomaly](https://github.com/bigwalkdoe/anomaly): open-source security platform
-- [Spectre Suite](https://github.com/bigwalkdoe/spectre-suite): flagship Linux operations tooling
+- [Spectre Suite](https://github.com/bigwalkdoe/spectre-suite): Linux maintenance, backup, and monitoring automation suite
