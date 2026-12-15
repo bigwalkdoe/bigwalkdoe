@@ -1,7 +1,7 @@
 # bigwalkdoe
 
 Linux systems engineer focused on secure, reproducible infrastructure and developer tooling.
-I build revenue-grade backend systems at [Arcvantiq](https://arcvantiq.com) and maintain the Spectre ecosystem: practical tools for hardened workstations, servers, backups, and AI-assisted operations.
+I build revenue-grade backend systems at [Arcvanti](https://arcvanti.com) and maintain the Spectre ecosystem: practical tools for hardened workstations, servers, backups, and AI-assisted operations.
 
 ## Focus
 
@@ -44,7 +44,7 @@ I build revenue-grade backend systems at [Arcvantiq](https://arcvantiq.com) and 
 
 ## Connect
 
-- [Arcvantiq](https://arcvantiq.com): revenue-grade backend systems
+- [Arcvanti](https://arcvanti.com): revenue-grade backend systems
 - [spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop): dual-desktop Fedora workstation
 - [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp): read-only infrastructure MCP server
 - [Anomaly](https://github.com/bigwalkdoe/anomaly): open-source security platform
