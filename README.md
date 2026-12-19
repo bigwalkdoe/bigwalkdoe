@@ -1,6 +1,17 @@
+<div align="center">
+
 # bigwalkdoe
 
-Linux systems engineer focused on secure, reproducible infrastructure and developer tooling.
+**Linux systems engineer focused on secure, reproducible infrastructure and developer tooling.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
+
+[Focus](#focus) • [Featured Work](#featured-work) • [The Spectre Ecosystem](#the-spectre-ecosystem) • [Other Projects](#other-projects) • [Toolbox](#toolbox) • [Connect](#connect) • [License](#license)
+
+</div>
+
+---
+
 I build revenue-grade backend systems at [Arcvanti](https://arcvanti.com) and maintain the Spectre ecosystem: practical tools for hardened workstations, servers, backups, and AI-assisted operations.
 
 ## Focus
@@ -49,3 +60,7 @@ I build revenue-grade backend systems at [Arcvanti](https://arcvanti.com) and ma
 - [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp): read-only infrastructure MCP server
 - [Anomaly](https://github.com/bigwalkdoe/anomaly): open-source security platform
 - [Spectre Suite](https://github.com/bigwalkdoe/spectre-suite): Linux maintenance, backup, and monitoring automation suite
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
