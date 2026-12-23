@@ -21,13 +21,13 @@ Linux systems engineer building the layer between a machine and the people who o
 
 Newest public work, by recent repository activity. These are the projects to look at first.
 
-- **[continuum](https://github.com/bigwalkdoe/continuum)**: Agent Continuity Infrastructure for durable memory, verifiable knowledge, and persistent operational state across AI agent sessions. Rust, Apache-2.0, alpha, and open-core.
-- **[phonecut](https://github.com/bigwalkdoe/phonecut)**: A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes. Rust, Apache-2.0, version 1.1.0.
-- **[openeye](https://github.com/bigwalkdoe/openeye)**: An open-source voice assistant for macOS and Linux that sees the screen, speaks, and controls the mouse and keyboard. Rust, experimental, MIT or Apache-2.0.
-- **[mcpspy](https://github.com/bigwalkdoe/mcpspy)**: A local-first MCP traffic inspector, latency profiler, and token auditor in one Rust binary. It proxies stdio MCP traffic and records telemetry in SQLite. Version 0.2.5, proprietary.
-- **[logcut](https://github.com/bigwalkdoe/logcut)**: Local-first stacktrace, runtime log, test, and compiler-error slicing for AI coding agents. It keeps the failure and drops the noise. Rust, proprietary, MCP and CLI.
-- **[sessvault](https://github.com/bigwalkdoe/sessvault)**: Authenticated, read-safe web session access for AI agents. It captures browser sessions into an encrypted local vault and exposes domain-locked MCP tools. Rust, proprietary, AES-256-GCM.
-- **[spectre-suite](https://github.com/bigwalkdoe/spectre-suite)**: Linux maintenance, backup, and monitoring automation behind one truthful CLI, with a dispatch registry, local control plane, operator dashboard, Restic backups, and monitoring. Python, proprietary, commercial.
+• **[continuum](https://github.com/bigwalkdoe/continuum)**: Agent Continuity Infrastructure for durable memory, verifiable knowledge, and persistent operational state across AI agent sessions. Rust, Apache-2.0, alpha, and open-core.
+• **[phonecut](https://github.com/bigwalkdoe/phonecut)**: A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes. Rust, Apache-2.0, version 1.1.0.
+• **[openeye](https://github.com/bigwalkdoe/openeye)**: An open-source voice assistant for macOS and Linux that sees the screen, speaks, and controls the mouse and keyboard. Rust, experimental, MIT or Apache-2.0.
+• **[mcpspy](https://github.com/bigwalkdoe/mcpspy)**: A local-first MCP traffic inspector, latency profiler, and token auditor in one Rust binary. It proxies stdio MCP traffic and records telemetry in SQLite. Version 0.2.5, proprietary.
+• **[logcut](https://github.com/bigwalkdoe/logcut)**: Local-first stacktrace, runtime log, test, and compiler-error slicing for AI coding agents. It keeps the failure and drops the noise. Rust, proprietary, MCP and CLI.
+• **[sessvault](https://github.com/bigwalkdoe/sessvault)**: Authenticated, read-safe web session access for AI agents. It captures browser sessions into an encrypted local vault and exposes domain-locked MCP tools. Rust, proprietary, AES-256-GCM.
+• **[spectre-suite](https://github.com/bigwalkdoe/spectre-suite)**: Linux maintenance, backup, and monitoring automation behind one truthful CLI, with a dispatch registry, local control plane, operator dashboard, Restic backups, and monitoring. Python, proprietary, commercial.
 
 ## What the work covers
 
@@ -73,9 +73,9 @@ A mixed selection of the rest of the public work. This is the mix: AI tooling, i
 
 ## Toolbox
 
-- **Backend and infrastructure:** FastAPI, PostgreSQL, Docker, Kubernetes (k3s), Prometheus, Grafana, Alertmanager
-- **Systems and security:** Bash, Python, Rust, UFW, fail2ban, OPA, Restic
-- **Also:** TypeScript, MCP (Model Context Protocol)
+• **Backend and infrastructure:** FastAPI, PostgreSQL, Docker, Kubernetes (k3s), Prometheus, Grafana, Alertmanager
+• **Systems and security:** Bash, Python, Rust, UFW, fail2ban, OPA, Restic
+• **Also:** TypeScript, MCP (Model Context Protocol)
 
 ## Philosophy
 
@@ -83,11 +83,11 @@ A mixed selection of the rest of the public work. This is the mix: AI tooling, i
 >
 > Reproducible infrastructure, readable logs, and reversible changes are not bureaucratic extras. They are what make automation safe to run on a machine you care about.
 
-- **Reversible by default.** Backups, rollback, preflight, and explicit reset paths come before destructive actions.
-- **Small systems, clear boundaries.** Focused tools that compose, with one CLI or control plane as the source of truth instead of a monolith.
-- **Read-only until trust is established.** Diagnostics first. Mutations behind confirmation and explicit gates.
-- **Observability as a requirement.** Health, drift, backup age, and audit events are features, not afterthoughts.
-- **Stewardship over spectacle.** Production-ready claims only when the deployment and operations are documented.
+• **Reversible by default.** Backups, rollback, preflight, and explicit reset paths come before destructive actions.
+• **Small systems, clear boundaries.** Focused tools that compose, with one CLI or control plane as the source of truth instead of a monolith.
+• **Read-only until trust is established.** Diagnostics first. Mutations behind confirmation and explicit gates.
+• **Observability as a requirement.** Health, drift, backup age, and audit events are features, not afterthoughts.
+• **Stewardship over spectacle.** Production-ready claims only when the deployment and operations are documented.
 
 > *"Build the rails, not the train. Leave the host legible enough for the next person to take over."*
 
@@ -103,9 +103,9 @@ Licensing is per project. Spectre Desktop is MIT. phonecut, continuum, and Anoma
 
 ## Connect
 
-- [Arcvanti](https://arcvanti.com): revenue-grade backend systems
-- [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): commercial Spectre tools and licensing
-- [GitHub](https://github.com/bigwalkdoe): the public repositories above
+• [Arcvanti](https://arcvanti.com): revenue-grade backend systems
+• [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): commercial Spectre tools and licensing
+• [GitHub](https://github.com/bigwalkdoe): the public repositories above
 
 ---
 
