@@ -51,7 +51,7 @@
   nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);background:rgba(15,23,42,0.85);border-bottom:1px solid var(--border)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{display:flex;align-items:center;gap:var(--space-sm);font-weight:800;font-size:1.1rem;letter-spacing:-0.02em}
-  .logo-mark{width:26px;height:26px;border-radius:var(--radius);background:var(--surface-hover);border:1px solid var(--border);display:grid;place-items:center;font-weight:900;color:var(--muted);font-size:0.85rem}
+  .logo-mark{width:26px;height:26px;border-radius:50%;background:var(--surface-hover);border:1px solid var(--border);object-fit:cover}
   .nav-links{display:flex;gap:var(--space-lg);font-size:0.88rem;font-weight:600}
   .nav-links a{color:var(--muted);transition:color .2s}
   .nav-links a:hover{color:var(--text)}
@@ -60,6 +60,8 @@
   /* Hero */
   .hero{padding:100px 0 72px}
   .hero .kicker{font-size:0.7rem;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:var(--space-sm);display:inline-block}
+  .hero-avatar{margin:0 auto var(--space-lg);display:block}
+  .hero-avatar img{width:120px;height:120px;border-radius:50%;border:2px solid var(--border);object-fit:cover;display:block}
   .hero h1{font-size:2.75rem;font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin-bottom:var(--space-md)}
   .hero h1 .brand{color:var(--text)}
   .hero p{font-size:1.1rem;color:var(--muted);max-width:60ch;margin-bottom:var(--space-lg)}
@@ -192,7 +194,7 @@
 <nav>
   <div class="container nav-inner">
     <a href="#" class="logo" aria-label="bigwalkdoe home">
-      <div class="logo-mark">b</div>
+      <img class="logo-mark" src="assets/avatar.jpg" alt="bigwalkdoe avatar" width="26" height="26">
       <span>bigwalkdoe</span>
     </a>
     <div class="nav-links">
@@ -210,6 +212,9 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
+      <div class="hero-avatar reveal" style="transition-delay:0.05s">
+        <img src="assets/avatar.jpg" alt="Profile photo" width="120" height="120">
+      </div>
       <span class="kicker reveal">Linux systems engineering</span>
       <h1 class="reveal" style="transition-delay:0.1s">bigwalkdoe<span class="brand">.</span><br>Secure, reproducible<br>infrastructure for Linux operators.</h1>
       <p class="reveal" style="transition-delay:0.2s">Building the layer between a machine and the people who operate it — dual-desktop Fedora workstations, backup and monitoring automation, read-only infrastructure diagnostics, and a governed security-operations control plane. Recent work leans into agent continuity, mobile and desktop control, MCP observability, and local-first tooling.</p>
