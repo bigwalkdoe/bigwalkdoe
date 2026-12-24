@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bigwalkdoe — Secure, reproducible infrastructure for Linux operators</title>
+<meta name="description" content="Linux systems engineer building reproducible desktops, honest backups, read-only diagnostics, and governed security-operations tooling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%238b5cf6' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M16 8l8 8-8 8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0a0f1a;
+    --surface:#111827;
+    --surface-hover:#1f2937;
+    --border:rgba(255,255,255,0.08);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent-start:#8b5cf6;
+    --accent-mid:#3b82f6;
+    --accent-end:#06b6d4;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1000px;margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px}
+
+  /* Gradient text utility */
+  .grad-text{
+    background:linear-gradient(135deg,var(--accent-start),var(--accent-mid),var(--accent-end));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .badge-gradient{
+    background:linear-gradient(135deg,var(--accent-start),var(--accent-mid));
+  }
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(10,15,26,0.6);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.125rem;letter-spacing:-0.02em}
+  .logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent-start),var(--accent-mid),var(--accent-end));display:grid;place-items:center;font-weight:900;color:#fff;font-size:0.85rem}
+  .nav-links{display:flex;gap:26px;font-size:0.9rem;font-weight:600}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:none}
+
+  /* Hero */
+  .hero{padding:110px 0 70px}
+  .hero .kicker{font-size:0.8rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:14px;display:inline-block}
+  .hero h1{font-size:3.5rem;font-weight:900;line-height:1.05;letter-spacing:-0.04em;margin-bottom:20px}
+  .hero h1 .brand{color:var(--text)}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:64ch;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:10px;font-weight:700;font-size:0.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--accent-start),var(--accent-mid));color:#fff;box-shadow:0 10px 25px -5px rgba(139,92,246,0.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px -6px rgba(139,92,246,0.45)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,0.03)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.07)}
+
+  /* Section */
+  section{padding:86px 0}
+  section.tight{padding:56px 0}
+  .section-head{margin-bottom:44px}
+  .section-head .eyebrow{font-size:0.75rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:10px}
+  .section-head h2{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-0.03em}
+  .section-head h2 .accent{color:var(--accent-mid)}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:1.05rem;max-width:60ch}
+
+  /* Badges */
+  .badges{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+  .badge{
+    padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.04);
+    color:var(--text);font-size:0.8rem;font-weight:700;letter-spacing:0.02em;backdrop-filter:blur(6px);
+  }
+  .badge svg{width:14px;height:14px;margin-right:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Cards grid */
+  .grid{display:grid;gap:24px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.16);box-shadow:0 20px 40px -12px rgba(0,0,0,0.35)}
+  .card .card-tag{font-size:0.7rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:10px;display:inline-block}
+  .card h3{font-size:1.25rem;font-weight:800;margin-bottom:10px;letter-spacing:-0.02em}
+  .card h3 a{transition:color .2s}
+  .card h3 a:hover{color:var(--accent-mid)}
+  .card p{color:var(--muted);font-size:0.95rem;line-height:1.55;margin-bottom:14px}
+  .card-meta{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,0.03)}
+
+  /* Table-ish list */
+  .list{display:flex;flex-direction:column;gap:14px}
+  .list-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .2s}
+  .list-item:hover{transform:translateX(6px);border-color:rgba(255,255,255,0.12)}
+  .list-item .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .list-item .left{flex:1}
+  .list-item .title{font-weight:800;font-size:1rem;margin-bottom:2px}
+  .list-item .title a{transition:color .2s}
+  .list-item .title a:hover{color:var(--accent-mid)}
+  .list-item .desc{color:var(--muted);font-size:0.9rem;line-height:1.5}
+  .list-item .status{font-size:0.75rem;font-weight:700;color:var(--accent-mid);white-space:nowrap}
+
+  /* Quote */
+  .pullquote{border-left:3px solid var(--accent-mid);padding-left:24px;margin:40px 0;color:var(--text)}
+  .pullquote p{font-size:1.35rem;font-weight:700;line-height:1.4;color:var(--text)}
+  .pullquote cite{display:block;margin-top:10px;color:var(--muted);font-size:0.95rem;font-style:normal}
+
+  /* Connect */
+  .connect{background:linear-gradient(180deg,rgba(139,92,246,0.08),transparent 60%);border:1px solid var(--border);border-radius:var(--radius);padding:48px;text-align:center}
+  .connect h2{font-size:1.75rem;font-weight:800;margin-bottom:12px;letter-spacing:-0.02em}
+  .connect p{color:var(--muted);margin-bottom:24px;max-width:48ch;margin-left:auto;margin-right:auto}
+  .connect-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .connect .btn{font-size:0.9rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:46px 0;color:var(--muted);font-size:0.85rem}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+  /* Responsive */
+  @media (max-width:768px){
+    .hero h1{font-size:2.5rem}
+    .hero{padding:90px 0 56px}
+    .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-cta{display:block}
+    section{padding:64px 0}
+    .connect{padding:36px 24px}
+    .pullquote p{font-size:1.1rem}
+  }
+  @media (max-width:480px){
+    .hero h1{font-size:2rem}
+    .card{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<a href="#content" class="skip">Skip to content</a>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="bigwalkdoe home">
+      <div class="logo-mark">b</div>
+      <span>bigwalkdoe</span>
+    </a>
+    <div class="nav-links">
+      <a href="#latest-work">Latest Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#connect">Connect</a>
+    </div>
+    <a href="#connect" class="btn btn-ghost nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main id="content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">Linux systems engineering</span>
+      <h1>bigwalkdoe<span class="brand">.</span><br><span class="grad-text">Secure, reproducible<br>infrastructure for Linux operators.</span></h1>
+      <p>Building the layer between a machine and the people who operate it — dual-desktop Fedora workstations, backup and monitoring automation, read-only infrastructure diagnostics, and a governed security-operations control plane. Recent work leans into agent continuity, mobile and desktop control, MCP observability, and local-first tooling.</p>
+      <div class="hero-actions">
+        <a href="#latest-work" class="btn btn-primary">View latest work</a>
+        <a href="https://github.com/bigwalkdoe" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="badges" role="list" aria-label="Technologies">
+        <a href="#" class="badge" title="Linux"><svg viewBox="0 0 24 24"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></svg>Linux</a>
+        <a href="#" class="badge" title="Shell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></svg>Shell</a>
+        <a href="#" class="badge" title="Python"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Python</a>
+        <a href="#" class="badge" title="Rust"><svg viewBox="0 0 24 24"><path d="M12 2L1.45 20.9l10.49-10.02L22.55 20.9 12 2z"/><path d="M12 9.45l6.55 4.72-1.76 6.17L12 16.4l-4.79 4.14-1.76-6.17L12 9.45z"/></svg>Rust</a>
+        <a href="#" class="badge" title="MCP"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></svg>MCP</a>
+        <a href="#" class="badge" title="Docker"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" ry="2"/><path d="M7 10c0-1.1.9-2 2-2h6c1.1 0 2 .9 2 2s-.9 2-2 2H9c-1.1 0-2-.9-2-2zm0 4c0-1.1.9-2 2-2h6c1.1 0 2 .9 2 2s-.9 2-2 2H9c-1.1 0-2-.9-2-2z"/></svg>Docker</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest work -->
+  <section id="latest-work">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Latest work</span>
+        <h2>Newest public work,<br><span class="accent">by recent activity.</span></h2>
+        <p>These are the projects to look at first. Maturity labels reflect repository evidence, not a claim about every deployment.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="card-tag">Agent Continuity</span>
+          <h3><a href="https://github.com/bigwalkdoe/continuum" target="_blank" rel="noopener">continuum</a></h3>
+          <p>Agent Continuity Infrastructure for durable memory, verifiable knowledge, and persistent operational state across AI agent sessions.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">alpha · open-core</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">Mobile control</span>
+          <h3><a href="https://github.com/bigwalkdoe/phonecut" target="_blank" rel="noopener">phonecut</a></h3>
+          <p>A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">v1.1.0</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">Voice assistant</span>
+          <h3><a href="https://github.com/bigwalkdoe/openeye" target="_blank" rel="noopener">openeye</a></h3>
+          <p>An open-source voice assistant for macOS and Linux that sees the screen, speaks, and controls the mouse and keyboard.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">experimental</span><span class="chip">MIT or Apache-2.0</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">MCP inspector</span>
+          <h3><a href="https://github.com/bigwalkdoe/mcpspy" target="_blank" rel="noopener">mcpspy</a></h3>
+          <p>A local-first MCP traffic inspector, latency profiler, and token auditor in one Rust binary. Proxies stdio MCP traffic and records telemetry in SQLite.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">v0.2.5</span><span class="chip">proprietary</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">Log slicing</span>
+          <h3><a href="https://github.com/bigwalkdoe/logcut" target="_blank" rel="noopener">logcut</a></h3>
+          <p>Local-first stacktrace, runtime log, test, and compiler-error slicing for AI coding agents. Keeps the failure and drops the noise.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">MCP · CLI</span><span class="chip">proprietary</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">Session vault</span>
+          <h3><a href="https://github.com/bigwalkdoe/sessvault" target="_blank" rel="noopener">sessvault</a></h3>
+          <p>Authenticated, read-safe web session access for AI agents. Captures browser sessions into an encrypted local vault with domain-locked MCP tools.</p>
+          <div class="card-meta"><span class="chip">Rust</span><span class="chip">AES-256-GCM</span><span class="chip">proprietary</span></div>
+        </article>
+        <article class="card">
+          <span class="card-tag">Commercial suite</span>
+          <h3><a href="https://github.com/bigwalkdoe/spectre-suite" target="_blank" rel="noopener">spectre-suite</a></h3>
+          <p>Linux maintenance, backup, and monitoring automation behind one truthful CLI — dispatch registry, control plane, operator dashboard, Restic backups, monitoring.</p>
+          <div class="card-meta"><span class="chip">Python</span><span class="chip">commercial</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning -->
+  <section class="tight">
+    <div class="container">
+      <div class="pullquote">
+        <p>"When a machine needs to be rebuilt, the tooling should already know how to undo it."</p>
+        <cite>The positioning</cite>
+      </div>
+      <p style="color:var(--muted);max-width:60ch">Most Linux operations are sold as workflows. This is the substrate underneath them: reproducible desktops, honest backups, read-only diagnostics, and security operations that leave an audit trail. The goal is not to automate everything — it's to make the host observable, reversible, and boring in the ways that matter.</p>
+    </div>
+  </section>
+
+  <!-- More projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">More projects</span>
+        <h2>A mixed selection<span class="accent">of the rest.</span></h2>
+        <p>AI tooling, infrastructure, security, and product work across the public repositories.</p>
+      </div>
+      <div class="list">
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-agent" target="_blank" rel="noopener">spectre-agent</a></div>
+              <div class="desc">Autonomous AI engineering OS for Fedora, with agents, workflows, plugins, and a daemon.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-mcp" target="_blank" rel="noopener">spectre-mcp</a></div>
+              <div class="desc">Read-only infrastructure operations MCP server for AI assistants, with gated suite actions.</div>
+            </div>
+            <span class="status">working · read-only by default</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-desktop" target="_blank" rel="noopener">spectre-desktop</a></div>
+              <div class="desc">Reversible, reproducible dual-desktop Fedora workstation with GNOME and KDE Plasma 6.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/anomaly" target="_blank" rel="noopener">anomaly</a></div>
+              <div class="desc">Governed security-operations control plane with engagements, scope, policy-aware execution, evidence, audit trails, and reporting.</div>
+            </div>
+            <span class="status">pre-production</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/treecut" target="_blank" rel="noopener">treecut</a></div>
+              <div class="desc">Local-first AST, call-graph, and git-diff context slicing for AI coding agents.</div>
+            </div>
+            <span class="status">working · MCP and CLI</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/pqc-guard" target="_blank" rel="noopener">pqc-guard</a></div>
+              <div class="desc">Deterministic scanner for quantum-vulnerable cryptography and secrets across Go, Python, Rust, Java, and C++.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/agentcut" target="_blank" rel="noopener">agentcut</a></div>
+              <div class="desc">One command to install and wire the context and log slicing tools into an agent.</div>
+            </div>
+            <span class="status">working · installer and wiring</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/ctxpane" target="_blank" rel="noopener">ctxpane</a></div>
+              <div class="desc">Local-first context daemon for MCP coding agents.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/flashport" target="_blank" rel="noopener">flashport</a></div>
+              <div class="desc">Ephemeral localhost tunneling and live HTTP inspection for AI coding agents.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-backup" target="_blank" rel="noopener">spectre-backup</a></div>
+              <div class="desc">Encrypted, automated, versioned backup platform for Linux workstations and servers.</div>
+            </div>
+            <span class="status">working · local-first</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-docker" target="_blank" rel="noopener">spectre-docker</a></div>
+              <div class="desc">Hardening bootstrap for fresh Ubuntu and Debian servers with Docker.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-k8s" target="_blank" rel="noopener">spectre-k8s</a></div>
+              <div class="desc">Hardening bootstrap for fresh Ubuntu and Debian servers with single-node k3s.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/spectre-security" target="_blank" rel="noopener">spectre-security</a></div>
+              <div class="desc">Defense-in-depth security baseline with compliance monitoring, drift detection, and SBOM generation.</div>
+            </div>
+            <span class="status">working · local tooling</span>
+          </div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <div class="left">
+              <div class="title"><a href="https://github.com/bigwalkdoe/neon-data-heist" target="_blank" rel="noopener">neon-data-heist</a></div>
+              <div class="desc">Top-down stealth heist game built with Phaser 3, TypeScript, and Vite.</div>
+            </div>
+            <span class="status">personal project</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolbox -->
+  <section class="tight">
+    <div class="container">
+      <div class="section-head" style="max-width:none;text-align:left">
+        <span class="eyebrow">Toolbox</span>
+        <h2>Backend and infrastructure<span class="accent">.</span></h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Backend and infrastructure</h3>
+          <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin:0">FastAPI, PostgreSQL, Docker, Kubernetes (k3s), Prometheus, Grafana, Alertmanager</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">Systems and security</h3>
+          <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin:0">Bash, Python, Rust, UFW, fail2ban, OPA, Restic</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">Also</h3>
+          <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin:0">TypeScript, MCP (Model Context Protocol)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section id="philosophy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Philosophy</span>
+        <h2>Principles<span class="accent">I build by.</span></h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-tag">Reversible by default</div>
+          <p>Backups, rollback, preflight, and explicit reset paths come before destructive actions.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Small systems, clear boundaries</div>
+          <p>Focused tools that compose, with one CLI or control plane as the source of truth instead of a monolith.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Read-only until trust is established</div>
+          <p>Diagnostics first. Mutations behind confirmation and explicit gates.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Observability as a requirement</div>
+          <p>Health, drift, backup age, and audit events are features, not afterthoughts.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Stewardship over spectacle</div>
+          <p>Production-ready claims only when the deployment and operations are documented.</p>
+        </div>
+      </div>
+      <div class="pullquote" style="margin-top:50px">
+        <p>"Build the rails, not the train. Leave the host legible enough for the next person to take over."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect -->
+  <section id="connect">
+    <div class="container">
+      <div class="connect">
+        <h2>Get in touch</h2>
+        <p>Linux systems engineering, reproducible infrastructure, and developer tooling. Built for operators who need the host to remain trustworthy.</p>
+        <div class="connect-links">
+          <a href="https://arcvanti.com" class="btn btn-ghost" target="_blank" rel="noopener">Arcvanti</a>
+          <a href="https://arcvanti-devtools.fly.dev/catalog/" class="btn btn-ghost" target="_blank" rel="noopener">Arcvanti Devtools</a>
+          <a href="https://github.com/bigwalkdoe" class="btn btn-primary" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>bigwalkdoe · Linux systems engineering · reproducible infrastructure · developer tooling</div>
+    <div style="font-size:0.75rem;opacity:0.7">Licensing is per project — check each public repository's LICENSE before use, modification, or redistribution.</div>
+  </div>
+</footer>
+
+</body>
+</html>
