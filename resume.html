@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bigwalkdoe — CV / Resume</title>
+<meta name="description" content="CV of bigwalkdoe — Linux systems engineer, reproducible infrastructure, and developer tooling.">
+<style>
+  :root{
+    --bg:#0b1120;
+    --surface:#161f2e;
+    --border:#334155;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --radius:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:900px;margin:0 auto;padding:32px}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px;border-bottom:1px solid var(--border);padding-bottom:24px}
+  .header h1{font-size:2rem;font-weight:800;letter-spacing:-0.03em}
+  .header .tagline{color:var(--muted);font-size:1rem;margin-top:6px}
+  .header .contact{text-align:right;font-size:0.875rem;color:var(--muted)}
+  .header .contact p{margin:4px 0}
+  h2{font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted);margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:1.05rem;font-weight:800;margin:16px 0 4px}
+  h4{font-size:0.9rem;font-weight:700;margin:10px 0 2px;color:var(--muted)}
+  p{color:var(--muted);margin:6px 0}
+  ul{color:var(--muted);margin:6px 0 0 18px}
+  li{margin:3px 0}
+  .section{margin-bottom:30px}
+  .tag{font-size:0.7rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-right:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .meta{font-size:0.8rem;color:var(--muted);font-style:normal}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media print{
+    body{background:#fff;color:#000}
+    .surface,.card{background:#fff;border-color:#e2e8f0;box-shadow:none}
+    a{color:#000;text-decoration:none}
+  }
+  @media (max-width:640px){
+    .container{padding:20px}
+    .header{flex-direction:column;align-items:flex-start}
+    .header .contact{text-align:left;margin-top:16px}
+    .grid-2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>bigwalkdoe</h1>
+      <div class="tagline">Linux systems engineer · reproducible infrastructure · developer tooling</div>
+    </div>
+    <div class="contact">
+      <p>📍 Linux operator</p>
+      <p><a href="https://github.com/bigwalkdoe">github.com/bigwalkdoe</a></p>
+      <p><a href="https://arcvanti.com">arcvanti.com</a></p>
+    </div>
+  </header>
+
+  <div class="section">
+    <h2>Profile</h2>
+    <p>Linux systems engineer building the layer between a machine and the people who operate it — dual-desktop Fedora workstations, backup and monitoring automation, read-only infrastructure diagnostics, and governed security-operations tooling. Recent work focuses on agent continuity, mobile and desktop control, MCP observability, and local-first tooling across the Spectre ecosystem and commercial products through Arcvanti.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="section">
+      <h2>Experience</h2>
+      <h3>Arcvanti — Commercial backend systems</h3>
+      <p class="meta">Revenue-grade backend systems · Commercial</p>
+      <ul>
+        <li>Spectre Suite: Linux maintenance, backup, and monitoring automation behind one truthful CLI</li>
+        <li>Spectre Desktop: Reversible, reproducible dual-desktop Fedora workstation</li>
+        <li>Spectre Docker / k8s: Hardening bootstrap for fresh Ubuntu and Debian servers</li>
+        <li>Spectre Backup: Encrypted, automated, versioned backup platform</li>
+      </ul>
+
+      <h3>Open-source tooling</h3>
+      <p class="meta">Apache-2.0, MIT · Public repositories</p>
+      <ul>
+        <li><strong>continuum</strong> — Agent Continuity Infrastructure for durable memory and persistent operational state</li>
+        <li><strong>phonecut</strong> — Token-efficient mobile control plane (72.5% screen-tree byte reduction)</li>
+        <li><strong>openeye</strong> — Open-source voice assistant for macOS and Linux</li>
+        <li><strong>mcpspy</strong> — MCP traffic inspector, latency profiler, and token auditor</li>
+        <li><strong>logcut</strong> — Local-first stacktrace and runtime log slicing</li>
+        <li><strong>sessvault</strong> — Encrypted web session vault for AI agents</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Toolbox</h2>
+      <div class="tags">
+        <span class="tag">Backend</span>FastAPI · PostgreSQL · Docker · Kubernetes (k3s) · Prometheus · Grafana · Alertmanager
+      </div>
+      <div class="tags" style="margin-top:12px">
+        <span class="tag">Systems</span>Bash · Python · Rust · UFW · fail2ban · OPA · Restic
+      </div>
+      <div class="tags" style="margin-top:12px">
+        <span class="tag">Other</span>TypeScript · MCP (Model Context Protocol)
+      </div>
+
+      <h2 style="margin-top:30px">Philosophy</h2>
+      <ul>
+        <li>Reversible by default — backups and rollback before destructive actions</li>
+        <li>Small systems, clear boundaries — focused tools that compose</li>
+        <li>Read-only until trust is established — diagnostics first, mutations gated</li>
+        <li>Observability as a requirement — health, drift, and audit events are features</li>
+        <li>Stewardship over spectacle — production-ready only when documented</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Writing</h2>
+    <ul>
+      <li><a href="#">Reversible infrastructure on Linux workstations</a> <span class="meta">2026-11 · Linux · Restic</span></li>
+      <li><a href="#">Building local-first MCP tools for AI agents</a> <span class="meta">2026-10 · MCP · Rust</span></li>
+      <li><a href="#">Durable memory across AI agent sessions</a> <span class="meta">2026-09 · Agents · Rust</span></li>
+      <li><a href="#">Read-only diagnostics before trust</a> <span class="meta">2026-08 · Security · Spectre</span></li>
+    </ul>
+  </div>
+
+  <footer style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--muted);text-align:center">
+    bigwalkdoe · Linux systems engineering · reproducible infrastructure · developer tooling<br>
+    Licensing is per project — check each public repository's LICENSE before use.
+  </footer>
+</div>
+
+</body>
+</html>

@@ -155,11 +155,45 @@
   .pullquote p{font-size:1.375rem;font-weight:800;line-height:1.35;letter-spacing:-0.02em}
   .pullquote cite{display:block;margin-top:var(--space-sm);color:var(--muted);font-size:0.9rem;font-style:normal}
 
+  /* Writing */
+  .writing-grid{display:grid;gap:var(--space-lg)}
+  .writing-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .writing-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:var(--space-lg);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
+  }
+  .writing-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--border-strong);
+    box-shadow:var(--shadow)
+  }
+  .writing-card .card-tag{font-size:0.625rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:var(--space-sm);display:inline-block}
+  .writing-card h3{font-size:1.125rem;font-weight:800;margin-bottom:var(--space-xs);letter-spacing:-0.02em}
+  .writing-card h3 a{transition:color .2s ease}
+  .writing-card h3 a:hover{color:var(--accent)}
+  .writing-card p{color:var(--muted);font-size:0.9rem;margin-bottom:var(--space-sm)}
+  .writing-card .card-meta{display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center}
+  .writing-card .chip{font-size:0.6875rem;font-weight:700;padding:3px 10px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg)}
+  .writing-card time{font-size:0.75rem;color:var(--muted-soft);font-style:normal}
+
+  /* Contact form */
+  .contact-form{max-width:560px;margin:0 auto}
+  .contact-form .form-group{margin-bottom:var(--space-md)}
+  .contact-form label{display:block;font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:var(--space-xs)}
+  .contact-form input,.contact-form textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:var(--space-sm) var(--space-md);font-size:0.95rem;font-family:inherit;transition:border-color .2s ease}
+  .contact-form input:focus,.contact-form textarea:focus{border-color:var(--border-strong);outline:none}
+  .contact-form textarea{min-height:140px;resize:vertical}
+  .contact-form .btn{width:auto}
+
   /* Connect */
   .connect{border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-xl);text-align:center}
   .connect h2{font-size:1.75rem;font-weight:800;margin-bottom:var(--space-sm);letter-spacing:-0.02em}
   .connect p{color:var(--muted);margin-bottom:var(--space-lg);max-width:48ch;margin-left:auto;margin-right:auto;font-size:1rem}
   .connect-links{display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap}
+  .connect-links .btn-resume{font-size:0.85rem;padding:8px 16px}
 
   /* Footer */
   footer{border-top:1px solid var(--border);padding:var(--space-xl) 0;color:var(--muted);font-size:0.8rem}
@@ -172,6 +206,7 @@
   /* Responsive */
   @media (max-width:900px){
     .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    .writing-grid.cols-3{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:768px){
     .hero h1{font-size:2.4rem}
@@ -226,6 +261,7 @@
       <p class="reveal" style="transition-delay:0.2s">Building the layer between a machine and the people who operate it — dual-desktop Fedora workstations, backup and monitoring automation, read-only infrastructure diagnostics, and a governed security-operations control plane. Recent work leans into agent continuity, mobile and desktop control, MCP observability, and local-first tooling.</p>
       <div class="hero-actions reveal" style="transition-delay:0.3s">
         <a href="#latest-work" class="btn btn-primary">View latest work</a>
+        <a href="resume.html" class="btn btn-ghost">Download CV</a>
         <a href="https://github.com/bigwalkdoe" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="badges reveal" style="transition-delay:0.4s" role="list" aria-label="Technologies">
@@ -503,6 +539,55 @@
     </div>
   </section>
 
+  <!-- Writing -->
+  <section id="writing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Writing</span>
+        <h2>Notes<span class="accent">and observations.</span></h2>
+        <p>Short-form notes on systems engineering, infrastructure, and agent tooling.</p>
+      </div>
+      <div class="writing-grid cols-3">
+        <article class="writing-card reveal">
+          <span class="card-tag">Systems</span>
+          <h3><a href="#">Reversible infrastructure on Linux workstations</a></h3>
+          <p>Why every destructive action needs a rollback path, and how to build one with Restic, systemd, and explicit preflight checks.</p>
+          <div class="card-meta"><span class="chip">Linux</span><span class="chip">Restic</span><time>2026-11</time></div>
+        </article>
+        <article class="writing-card reveal" style="transition-delay:0.1s">
+          <span class="card-tag">MCP</span>
+          <h3><a href="#">Building local-first MCP tools for AI agents</a></h3>
+          <p>How phonecut reduces screen-tree bytes by 72.5% and why token-efficient mobile control matters for agent workflows.</p>
+          <div class="card-meta"><span class="chip">MCP</span><span class="chip">Rust</span><time>2026-10</time></div>
+        </article>
+        <article class="writing-card reveal" style="transition-delay:0.2s">
+          <span class="card-tag">Agent continuity</span>
+          <h3><a href="#">Durable memory across AI agent sessions</a></h3>
+          <p>Designing continuum for verifiable knowledge and persistent operational state when agent contexts reset.</p>
+          <div class="card-meta"><span class="chip">Agents</span><span class="chip">Rust</span><time>2026-09</time></div>
+        </article>
+        <article class="writing-card reveal" style="transition-delay:0.1s">
+          <span class="card-tag">Security</span>
+          <h3><a href="#">Read-only diagnostics before trust</a></h3>
+          <p>Why the spectre ecosystem defaults to read-only operations and gates mutations behind explicit confirmation.</p>
+          <div class="card-meta"><span class="chip">Security</span><span class="chip">Spectre</span><time>2026-08</time></div>
+        </article>
+        <article class="writing-card reveal" style="transition-delay:0.2s">
+          <span class="card-tag">Backup</span>
+          <h3><a href="#">Encrypted, versioned backups for Linux</a></h3>
+          <p>Automated backup design with Restic, verification, and restore testing for workstations and servers.</p>
+          <div class="card-meta"><span class="chip">Backup</span><span class="chip">Linux</span><time>2026-07</time></div>
+        </article>
+        <article class="writing-card reveal" style="transition-delay:0.3s">
+          <span class="card-tag">Observability</span>
+          <h3><a href="#">MCP traffic inspection and latency profiling</a></h3>
+          <p>How mcpspy proxies stdio MCP traffic, records telemetry in SQLite, and surfaces slow tool calls.</p>
+          <div class="card-meta"><span class="chip">MCP</span><span class="chip">Observability</span><time>2026-06</time></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Connect -->
   <section id="connect">
     <div class="container">
@@ -512,7 +597,28 @@
         <div class="connect-links">
           <a href="https://arcvanti.com" class="btn btn-ghost" target="_blank" rel="noopener">Arcvanti</a>
           <a href="https://arcvanti-devtools.fly.dev/catalog/" class="btn btn-ghost" target="_blank" rel="noopener">Arcvanti Devtools</a>
+          <a href="resume.html" class="btn btn-ghost btn-resume">Download CV</a>
           <a href="https://github.com/bigwalkdoe" class="btn btn-primary" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="contact-form reveal" style="margin-top:var(--space-xl)">
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="What would you like to discuss?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+          <p style="font-size:0.75rem;color:var(--muted-soft);margin-top:var(--space-xs);max-width:560px;margin-left:auto;margin-right:auto">
+            Form powered by Formspree — replace <code>YOUR_FORM_ID</code> in index.html with your own form endpoint to receive submissions.
+          </p>
         </div>
       </div>
     </div>
