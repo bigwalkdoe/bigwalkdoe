@@ -23,7 +23,7 @@ Newest public work, by recent repository activity. These are the projects to loo
 
 • **[continuum](https://github.com/bigwalkdoe/continuum)**: Agent Continuity Infrastructure for durable memory, verifiable knowledge, and persistent operational state across AI agent sessions. Rust, Apache-2.0, alpha, and open-core.
 • **[phonecut](https://github.com/bigwalkdoe/phonecut)**: A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes. Rust, Apache-2.0, version 1.1.0.
-• **[openeye](https://github.com/bigwalkdoe/openeye)**: An open-source voice assistant for macOS and Linux that sees the screen, speaks, and controls the mouse and keyboard. Rust, experimental, MIT or Apache-2.0.
+• **[openeye](https://github.com/bigwalkdoe/openeye)**: An open-source Linux voice assistant that sees the screen, speaks, and controls the mouse and keyboard. Rust, experimental, MIT or Apache-2.0.
 • **[mcpspy](https://github.com/bigwalkdoe/mcpspy)**: A local-first MCP traffic inspector, latency profiler, and token auditor in one Rust binary. It proxies stdio MCP traffic and records telemetry in SQLite. Version 0.2.5, proprietary.
 • **[logcut](https://github.com/bigwalkdoe/logcut)**: Local-first stacktrace, runtime log, test, and compiler-error slicing for AI coding agents. It keeps the failure and drops the noise. Rust, proprietary, MCP and CLI.
 • **[sessvault](https://github.com/bigwalkdoe/sessvault)**: Authenticated, read-safe web session access for AI agents. It captures browser sessions into an encrypted local vault and exposes domain-locked MCP tools. Rust, proprietary, AES-256-GCM.
