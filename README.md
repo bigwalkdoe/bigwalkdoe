@@ -55,7 +55,7 @@ Most Linux operations are sold as workflows. This is the substrate underneath th
 A mixed selection of the rest of the public work. This is the mix: AI tooling, infrastructure, security, and product work.
 
 | Project | What it is | Status |
-|---|---|---|
+|------|---|---|
 | [spectre-agent](https://github.com/bigwalkdoe/spectre-agent) | Autonomous AI engineering OS for Fedora, with agents, workflows, plugins, and a daemon | working; local tooling |
 | [spectre-mcp](https://github.com/bigwalkdoe/spectre-mcp) | Read-only infrastructure operations MCP server for AI assistants, with gated suite actions | working; read-only by default |
 | [spectre-desktop](https://github.com/bigwalkdoe/spectre-desktop) | Reversible, reproducible dual-desktop Fedora workstation with GNOME and KDE Plasma 6 | working; local tooling |
