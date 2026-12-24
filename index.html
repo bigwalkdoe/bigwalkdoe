@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bigwalkdoe — Secure, reproducible infrastructure for Linux operators</title>
 <meta name="description" content="Linux systems engineer building reproducible desktops, honest backups, read-only diagnostics, and governed security-operations tooling.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%238b5cf6' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M16 8l8 8-8 8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M16 8l8 8-8 8'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#070a12;
-    --surface:#0f1420;
-    --surface-hover:#161d2c;
-    --border:rgba(255,255,255,0.07);
-    --border-strong:rgba(255,255,255,0.14);
-    --text:#f8fafc;
+    --bg:#0f172a;
+    --surface:#1e293b;
+    --surface-hover:#334155;
+    --border:#475569;
+    --border-strong:#64748b;
+    --text:#f1f5f9;
     --muted:#94a3b8;
     --muted-soft:#64748b;
-    --accent-start:#8b5cf6;
-    --accent-mid:#3b82f6;
-    --accent-end:#06b6d4;
-    --radius:18px;
-    --shadow:0 20px 40px -12px rgba(0,0,0,0.5);
-    --shadow-glow:0 0 60px -15px rgba(139,92,246,0.25);
+    --accent:#475569;
+    --accent-hover:#94a3b8;
+    --radius:12px;
+    --shadow:0 10px 25px -5px rgba(0,0,0,0.3);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -32,154 +30,124 @@
     line-height:1.6;
     overflow-x:hidden;
   }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    background:
-      radial-gradient(circle at 10% 20%, rgba(139,92,246,0.10) 0%, transparent 45%),
-      radial-gradient(circle at 90% 80%, rgba(59,130,246,0.08) 0%, transparent 45%),
-      radial-gradient(circle at 50% 0%, rgba(6,182,212,0.06) 0%, transparent 40%);
-    pointer-events:none;
-  }
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   .container{max-width:1024px;margin:0 auto;padding:0 28px}
   .skip{position:absolute;left:-9999px}
 
-  /* Gradient text */
-  .grad-text{
-    background:linear-gradient(135deg,var(--accent-start),var(--accent-mid),var(--accent-end));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  }
-
   /* Nav */
-  nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:rgba(7,10,18,0.7);border-bottom:1px solid var(--border)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.15rem;letter-spacing:-0.03em}
-  .logo-mark{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,var(--accent-start),var(--accent-mid),var(--accent-end));display:grid;place-items:center;font-weight:900;color:#fff;font-size:0.9rem;box-shadow:0 0 20px -8px rgba(139,92,246,0.6)}
-  .nav-links{display:flex;gap:30px;font-size:0.9rem;font-weight:700}
-  .nav-links a{color:var(--muted);transition:color .3s}
+  nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);background:rgba(15,23,42,0.85);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.1rem;letter-spacing:-0.02em}
+  .logo-mark{width:26px;height:26px;border-radius:8px;background:var(--surface-hover);border:1px solid var(--border);display:grid;place-items:center;font-weight:900;color:var(--muted);font-size:0.85rem}
+  .nav-links{display:flex;gap:28px;font-size:0.88rem;font-weight:600}
+  .nav-links a{color:var(--muted);transition:color .2s}
   .nav-links a:hover{color:var(--text)}
   .nav-cta{display:none}
 
   /* Hero */
-  .hero{position:relative;padding:130px 0 100px;overflow:hidden}
-  .hero::after{
-    content:"";
-    position:absolute;right:-10%;top:-10%;width:560px;height:560px;
-    background:radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 55%);
-    filter:blur(40px);pointer-events:none;z-index:0
-  }
-  .hero .container{position:relative;z-index:1}
-  .hero .kicker{font-size:0.75rem;font-weight:900;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:18px;display:inline-block}
-  .hero h1{font-size:4rem;font-weight:900;line-height:1.02;letter-spacing:-0.05em;margin-bottom:24px}
+  .hero{position:relative;padding:110px 0 80px}
+  .hero .kicker{font-size:0.7rem;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:20px;display:inline-block}
+  .hero h1{font-size:3rem;font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:24px}
   .hero h1 .brand{color:var(--text)}
-  .hero p{font-size:1.2rem;color:var(--muted);max-width:62ch;margin-bottom:36px;line-height:1.7}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero p{font-size:1.1rem;color:var(--muted);max-width:60ch;margin-bottom:36px;line-height:1.7}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
   /* Section */
-  section{padding:100px 0;position:relative}
+  section{padding:90px 0;position:relative}
   section + section::before{
     content:"";
     position:absolute;top:0;left:28px;right:28px;height:1px;
-    background:linear-gradient(90deg,transparent,var(--border),transparent);z-index:1
+    background:var(--border);z-index:1
   }
-  section.tight{padding:72px 0}
-  .section-head{margin-bottom:56px}
-  .section-head .eyebrow{font-size:0.7rem;font-weight:900;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:14px;display:block}
-  .section-head h2{font-size:2.25rem;font-weight:900;line-height:1.1;letter-spacing:-0.04em}
-  .section-head h2 .accent{color:var(--accent-mid)}
-  .section-head p{color:var(--muted);margin-top:16px;font-size:1.1rem;max-width:64ch}
+  section.tight{padding:64px 0}
+  .section-head{margin-bottom:48px}
+  .section-head .eyebrow{font-size:0.68rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:14px;display:block}
+  .section-head h2{font-size:2rem;font-weight:800;line-height:1.15;letter-spacing:-0.02em}
+  .section-head h2 .accent{color:var(--text)}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:1.05rem;max-width:62ch}
 
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:12px;font-weight:800;font-size:0.9rem;letter-spacing:-0.01em;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
-  .btn-primary{background:linear-gradient(135deg,var(--accent-start),var(--accent-mid));color:#fff;box-shadow:0 12px 28px -8px rgba(139,92,246,0.4)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 36px -10px rgba(139,92,246,0.5)}
-  .btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,0.03)}
-  .btn-ghost:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);transform:translateY(-1px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:10px;font-weight:700;font-size:0.9rem;letter-spacing:-0.01em;border:1px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+  .btn-primary{background:var(--surface-hover);color:var(--text);border-color:var(--border)}
+  .btn-primary:hover{border-color:var(--border-strong);background:var(--border);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--border-strong);background:var(--surface-hover);transform:translateY(-1px)}
 
   /* Badges */
-  .badges{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
   .badge{
-    padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.04);
-    color:var(--text);font-size:0.78rem;font-weight:800;letter-spacing:0.02em;backdrop-filter:blur(8px);
-    transition:transform .2s,border-color .2s
+    padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+    color:var(--muted);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;
+    transition:border-color .2s
   }
-  .badge:hover{border-color:var(--border-strong);transform:translateY(-1px)}
-  .badge svg{width:14px;height:14px;margin-right:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .badge:hover{border-color:var(--border-strong);color:var(--text)}
+  .badge svg{width:13px;height:13px;margin-right:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   /* Cards grid */
-  .grid{display:grid;gap:28px}
+  .grid{display:grid;gap:24px}
   .grid.cols-3{grid-template-columns:repeat(3,1fr)}
   .grid.cols-2{grid-template-columns:repeat(2,1fr)}
   .card{
     background:var(--surface);
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:30px;
-    transition:transform .3s,border-color .3s,box-shadow .3s;
-    position:relative;overflow:hidden
-  }
-  .card::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,var(--accent-mid),transparent);opacity:0;transition:opacity .3s
+    padding:26px;
+    transition:transform .2s,border-color .2s,box-shadow .2s
   }
   .card:hover{
-    transform:translateY(-6px);
+    transform:translateY(-3px);
     border-color:var(--border-strong);
-    box-shadow:var(--shadow-glow),var(--shadow)
+    box-shadow:var(--shadow)
   }
-  .card:hover::before{opacity:1}
-  .card .card-tag{font-size:0.68rem;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:14px;display:inline-block}
-  .card h3{font-size:1.3rem;font-weight:900;margin-bottom:12px;letter-spacing:-0.03em}
+  .card .card-tag{font-size:0.65rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:12px;display:inline-block}
+  .card h3{font-size:1.15rem;font-weight:800;margin-bottom:10px;letter-spacing:-0.02em}
   .card h3 a{transition:color .2s}
-  .card h3 a:hover{color:var(--accent-mid)}
-  .card p{color:var(--muted);font-size:0.98rem;line-height:1.6;margin-bottom:16px}
-  .card-meta{display:flex;gap:10px;flex-wrap:wrap}
-  .chip{font-size:0.7rem;font-weight:800;padding:5px 12px;border-radius:8px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,0.03)}
+  .card h3 a:hover{color:var(--accent-hover)}
+  .card p{color:var(--muted);font-size:0.92rem;line-height:1.6;margin-bottom:14px}
+  .card-meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:0.68rem;font-weight:700;padding:4px 10px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg)}
 
   /* Project list */
-  .list{display:flex;flex-direction:column;gap:16px}
+  .list{display:flex;flex-direction:column;gap:14px}
   .list-item{
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:14px;
-    padding:22px 26px;
-    display:flex;flex-direction:column;gap:10px;
-    transition:transform .3s,border-color .3s,box-shadow .3s
+    border-radius:10px;
+    padding:20px 24px;
+    display:flex;flex-direction:column;gap:8px;
+    transition:transform .2s,border-color .2s,box-shadow .2s
   }
   .list-item:hover{
-    transform:translateX(8px);
+    transform:translateX(4px);
     border-color:var(--border-strong);
-    box-shadow:var(--shadow-glow)
+    box-shadow:var(--shadow)
   }
   .list-item .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .list-item .left{flex:1}
-  .list-item .title{font-weight:900;font-size:1.05rem;margin-bottom:3px}
+  .list-item .title{font-weight:800;font-size:0.98rem;margin-bottom:2px}
   .list-item .title a{transition:color .2s}
-  .list-item .title a:hover{color:var(--accent-mid)}
-  .list-item .desc{color:var(--muted);font-size:0.92rem;line-height:1.55}
-  .list-item .status{font-size:0.72rem;font-weight:900;color:var(--accent-mid);white-space:nowrap}
+  .list-item .title a:hover{color:var(--accent-hover)}
+  .list-item .desc{color:var(--muted);font-size:0.88rem;line-height:1.55}
+  .list-item .status{font-size:0.7rem;font-weight:800;color:var(--muted-soft);white-space:nowrap}
 
   /* Pullquote */
-  .pullquote{border-left:3px solid var(--accent-mid);padding-left:26px;margin:56px 0;color:var(--text)}
-  .pullquote p{font-size:1.5rem;font-weight:900;line-height:1.35;color:var(--text);letter-spacing:-0.02em}
-  .pullquote cite{display:block;margin-top:14px;color:var(--muted);font-size:0.95rem;font-style:normal}
+  .pullquote{border-left:3px solid var(--border);padding-left:22px;margin:48px 0;color:var(--text)}
+  .pullquote p{font-size:1.3rem;font-weight:800;line-height:1.4;color:var(--text);letter-spacing:-0.01em}
+  .pullquote cite{display:block;margin-top:12px;color:var(--muted);font-size:0.9rem;font-style:normal}
 
   /* Connect */
-  .connect{background:linear-gradient(180deg,rgba(139,92,246,0.07),transparent 60%);border:1px solid var(--border);border-radius:var(--radius);padding:56px;text-align:center}
-  .connect h2{font-size:2rem;font-weight:900;margin-bottom:16px;letter-spacing:-0.03em}
-  .connect p{color:var(--muted);margin-bottom:30px;max-width:54ch;margin-left:auto;margin-right:auto;font-size:1.05rem}
-  .connect-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .connect{border:1px solid var(--border);border-radius:var(--radius);padding:48px;text-align:center}
+  .connect h2{font-size:1.8rem;font-weight:800;margin-bottom:14px;letter-spacing:-0.02em}
+  .connect p{color:var(--muted);margin-bottom:28px;max-width:50ch;margin-left:auto;margin-right:auto;font-size:1rem}
+  .connect-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
   /* Footer */
-  footer{border-top:1px solid var(--border);padding:56px 0;color:var(--muted);font-size:0.85rem}
+  footer{border-top:1px solid var(--border);padding:48px 0;color:var(--muted);font-size:0.8rem}
   .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
   /* Scroll reveal */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
   .reveal.visible{opacity:1;transform:translateY(0)}
 
   /* Responsive */
@@ -187,21 +155,21 @@
     .grid.cols-3{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:768px){
-    .hero h1{font-size:2.8rem}
-    .hero{padding:110px 0 80px}
+    .hero h1{font-size:2.4rem}
+    .hero{padding:95px 0 64px}
     .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
     .nav-links{display:none}
     .nav-cta{display:block}
-    section{padding:80px 0}
-    .section-head h2{font-size:1.8rem}
-    .connect{padding:40px 24px}
-    .connect h2{font-size:1.6rem}
-    .pullquote p{font-size:1.2rem}
+    section{padding:72px 0}
+    .section-head h2{font-size:1.7rem}
+    .connect{padding:36px 24px}
+    .connect h2{font-size:1.5rem}
+    .pullquote p{font-size:1.1rem}
   }
   @media (max-width:480px){
-    .hero h1{font-size:2.2rem}
-    .card,.list-item{padding:22px}
-    .connect{padding:32px 20px}
+    .hero h1{font-size:2rem}
+    .card,.list-item{padding:20px}
+    .connect{padding:30px 20px}
   }
 </style>
 </head>
@@ -231,7 +199,7 @@
   <section class="hero">
     <div class="container">
       <span class="kicker reveal">Linux systems engineering</span>
-      <h1 class="reveal" style="transition-delay:0.1s">bigwalkdoe<span class="brand">.</span><br><span class="grad-text">Secure, reproducible<br>infrastructure for Linux operators.</span></h1>
+      <h1 class="reveal" style="transition-delay:0.1s">bigwalkdoe<span class="brand">.</span><br>Secure, reproducible<br>infrastructure for Linux operators.</h1>
       <p class="reveal" style="transition-delay:0.2s">Building the layer between a machine and the people who operate it — dual-desktop Fedora workstations, backup and monitoring automation, read-only infrastructure diagnostics, and a governed security-operations control plane. Recent work leans into agent continuity, mobile and desktop control, MCP observability, and local-first tooling.</p>
       <div class="hero-actions reveal" style="transition-delay:0.3s">
         <a href="#latest-work" class="btn btn-primary">View latest work</a>
@@ -253,7 +221,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Latest work</span>
-        <h2>Newest public work,<br><span class="accent">by recent activity.</span></h2>
+        <h2>Newest public work,<br>by recent activity.</h2>
         <p>These are the projects to look at first. Maturity labels reflect repository evidence, not a claim about every deployment.</p>
       </div>
       <div class="grid cols-3">
@@ -319,7 +287,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">More projects</span>
-        <h2>A mixed selection<span class="accent">of the rest.</span></h2>
+        <h2>A mixed selection of the rest.</h2>
         <p>AI tooling, infrastructure, security, and product work across the public repositories.</p>
       </div>
       <div class="list">
@@ -458,20 +426,20 @@
     <div class="container">
       <div class="section-head reveal" style="max-width:none;text-align:left">
         <span class="eyebrow">Toolbox</span>
-        <h2>Backend and infrastructure<span class="accent">.</span></h2>
+        <h2>Backend and infrastructure.</h2>
       </div>
       <div class="grid cols-2">
         <div class="card reveal">
           <h3 style="margin-bottom:10px">Backend and infrastructure</h3>
-          <p style="color:var(--muted);font-size:0.98rem;line-height:1.7;margin:0">FastAPI, PostgreSQL, Docker, Kubernetes (k3s), Prometheus, Grafana, Alertmanager</p>
+          <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin:0">FastAPI, PostgreSQL, Docker, Kubernetes (k3s), Prometheus, Grafana, Alertmanager</p>
         </div>
         <div class="card reveal" style="transition-delay:0.1s">
           <h3 style="margin-bottom:10px">Systems and security</h3>
-          <p style="color:var(--muted);font-size:0.98rem;line-height:1.7;margin:0">Bash, Python, Rust, UFW, fail2ban, OPA, Restic</p>
+          <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin:0">Bash, Python, Rust, UFW, fail2ban, OPA, Restic</p>
         </div>
         <div class="card reveal" style="transition-delay:0.2s">
           <h3 style="margin-bottom:10px">Also</h3>
-          <p style="color:var(--muted);font-size:0.98rem;line-height:1.7;margin:0">TypeScript, MCP (Model Context Protocol)</p>
+          <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin:0">TypeScript, MCP (Model Context Protocol)</p>
         </div>
       </div>
     </div>
@@ -482,7 +450,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Philosophy</span>
-        <h2>Principles<span class="accent">I build by.</span></h2>
+        <h2>Principles I build by.</h2>
       </div>
       <div class="grid cols-2">
         <div class="card reveal">
@@ -506,7 +474,7 @@
           <p>Production-ready claims only when the deployment and operations are documented.</p>
         </div>
       </div>
-      <div class="pullquote reveal" style="margin-top:64px">
+      <div class="pullquote reveal" style="margin-top:56px">
         <p>"Build the rails, not the train. Leave the host legible enough for the next person to take over."</p>
       </div>
     </div>
@@ -537,7 +505,6 @@
 </footer>
 
 <script>
-  // IntersectionObserver scroll reveal
   const observer = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
@@ -548,7 +515,6 @@
   },{threshold:0.12,rootMargin:'0px 0px -80px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-  // Active nav link on scroll
   const ids=['latest-work','projects','philosophy','connect'];
   const links=Array.from(document.querySelectorAll('.nav-links a'));
   const onScroll=()=>{
