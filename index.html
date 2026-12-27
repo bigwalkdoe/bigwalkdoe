@@ -139,7 +139,7 @@
   .section-head p{color:var(--muted);margin-top:var(--space-xs);font-size:1.05rem;max-width:64ch}
 
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-xs) var(--space-md);border-radius:var(--radius);font-weight:700;font-size:0.875rem;letter-spacing:-0.01em;border:1px solid var(--border);cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-xs) var(--space-md);border-radius:var(--radius);font-weight:700;font-size:0.875rem;letter-spacing:-0.01em;border:1px solid var(--border);cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
   .btn-primary{background:var(--surface-hover);color:var(--text);border-color:var(--border)}
   .btn-primary:hover{border-color:var(--border-strong);background:var(--border);transform:translateY(-1px)}
   .btn-ghost{border:1px solid var(--border);color:var(--text);background:transparent}
@@ -178,7 +178,7 @@
   .card h3 a:hover{color:var(--accent)}
   .card p{color:var(--muted);font-size:0.9rem;margin-bottom:var(--space-sm)}
   .card-meta{display:flex;gap:var(--space-xs);flex-wrap:wrap}
-  .chip{font-size:0.6875rem;font-weight:700;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg);min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+  .chip{font-size:0.6875rem;font-weight:700;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--bg);min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 
   /* Project list */
   .list{display:flex;flex-direction:column;gap:var(--space-md)}
@@ -273,7 +273,7 @@
   @media (max-width:768px){
     .hero h1{font-size:2.4rem}
     .hero{padding:100px 0 64px}
-    .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    .grid.cols-3,.grid.cols-2,.writing-grid.cols-3{grid-template-columns:1fr}
     .nav-links{display:none}
     .nav-links.open{display:flex;position:absolute;left:0;right:0;top:68px;background:rgba(11,17,32,0.95);border-bottom:1px solid var(--border);padding:var(--space-md);flex-direction:column;gap:var(--space-md);z-index:55}
     .nav-toggle{display:flex}
