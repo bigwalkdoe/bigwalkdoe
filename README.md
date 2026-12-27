@@ -19,14 +19,14 @@ Linux systems engineer building the layer between a machine and the people who o
 
 ## Latest Work
 
-Newest public work, by recent repository activity. These are the projects to look at first.
+Newest public work, the projects to look at first.
 
 • **[continuum](https://github.com/bigwalkdoe/continuum)**: Agent Continuity Infrastructure for durable memory, verifiable knowledge, and persistent operational state across AI agent sessions. Rust, Apache-2.0, alpha, and open-core.
-• **[phonecut](https://github.com/bigwalkdoe/phonecut)**: A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes. Rust, Apache-2.0, version 1.1.0.
+• **[phonecut](https://github.com/bigwalkdoe/phonecut)**: A token-efficient mobile control plane for AI coding agents, with 18 MCP tools and a measured 72.5% reduction in screen-tree bytes. Rust, Apache-2.0, version 1.1.6.
 • **[openeye](https://github.com/bigwalkdoe/openeye)**: An open-source Linux voice assistant that sees the screen, speaks, and controls the mouse and keyboard. Rust, experimental, MIT or Apache-2.0.
 • **[mcpspy](https://github.com/bigwalkdoe/mcpspy)**: A local-first MCP traffic inspector, latency profiler, and token auditor in one Rust binary. It proxies stdio MCP traffic and records telemetry in SQLite. Version 0.2.5, proprietary.
 • **[logcut](https://github.com/bigwalkdoe/logcut)**: Local-first stacktrace, runtime log, test, and compiler-error slicing for AI coding agents. It keeps the failure and drops the noise. Rust, proprietary, MCP and CLI.
-• **[sessvault](https://github.com/bigwalkdoe/sessvault)**: Authenticated, read-safe web session access for AI agents. It captures browser sessions into an encrypted local vault and exposes domain-locked MCP tools. Rust, proprietary, AES-256-GCM.
+• **[sessvault](https://github.com/bigwalkdoe/sessvault)**: Authenticated, read-safe web session access for AI agents. It captures browser sessions into an encrypted local vault and exposes domain-locked MCP tools. Rust, open-core, AES-256-GCM.
 • **[spectre-suite](https://github.com/bigwalkdoe/spectre-suite)**: Linux maintenance, backup, and monitoring automation behind one truthful CLI, with a dispatch registry, local control plane, operator dashboard, Restic backups, and monitoring. Python, proprietary, commercial.
 
 ## What the work covers
@@ -99,7 +99,7 @@ Anomaly is the control plane for that question. It brings engagements, scope, po
 
 ## Licensing
 
-Licensing is per project. Spectre Desktop is MIT. phonecut, continuum, and Anomaly are Apache-2.0. openeye is MIT or Apache-2.0. mcpspy, logcut, and sessvault are proprietary. Spectre Suite and Spectre MCP are proprietary. Check each public repository's LICENSE before use, modification, or redistribution. Third-party components keep their own licenses.
+Licensing is per project. Spectre Desktop is MIT. phonecut, continuum, and Anomaly are Apache-2.0. openeye is MIT or Apache-2.0. mcpspy, logcut, Spectre Suite, and Spectre MCP are proprietary; sessvault is open-core (Apache-2.0 community license, with proprietary NOTICE terms for commercial features). Check each public repository's LICENSE before use, modification, or redistribution. Third-party components keep their own licenses.
 
 ## Connect
 
