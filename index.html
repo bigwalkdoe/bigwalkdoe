@@ -64,6 +64,11 @@
   }
   /* Mobile tap highlight */
   a,button,.btn,.badge,.chip,.nav-toggle{outline:none;-webkit-tap-highlight-color:transparent}
+  /* Touch targets for standalone links (nav, logo, project/list/writing titles).
+     No links exist mid-sentence in body copy, so a 44px hit area is safe. */
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+  .logo{min-height:44px}
+  .card h3 a,.list-item .title a,.writing-card h3 a{display:inline-flex;align-items:center;min-height:44px}
 
   /* Back to top */
   .back-to-top{
