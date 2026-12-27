@@ -253,6 +253,9 @@
   [data-fs-error=''][data-fs-active]{padding:var(--space-sm) var(--space-md);margin-bottom:var(--space-md);border:1px solid #7f1d1d;border-radius:var(--radius);background:rgba(248,113,113,.1);color:#fca5a5;font-size:.875rem}
   [data-fs-success][data-fs-active]{padding:var(--space-sm) var(--space-md);margin-bottom:var(--space-md);border:1px solid #166534;border-radius:var(--radius);background:rgba(52,211,153,.1);color:#6ee7b7;font-size:.9rem;font-weight:600}
   [data-fs-field][aria-invalid='true']{border-color:#f87171}
+  /* Client-side (native) invalid fields: themed to match server-error styling.
+     :user-invalid only applies after interaction (not on page load). */
+  .contact-form input:user-invalid,.contact-form textarea:user-invalid{border-color:#f87171;background:rgba(248,113,113,.06)}
   [data-fs-submit-btn]:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
   /* Connect */
